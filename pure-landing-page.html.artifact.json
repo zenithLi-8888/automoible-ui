@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "pure — 以簡馭繁 Landing Page",
+  "entry": "pure-landing-page.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-05-25T12:59:46.201Z",
+  "updatedAt": "2026-05-25T12:59:46.212Z",
+  "metadata": {
+    "identifier": "pure-landing-page",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}

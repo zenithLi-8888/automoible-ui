@@ -1,0 +1,493 @@
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pure — 以簡馭繁</title>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      /* Modern Minimal - Refined for "Extremely Calm" AI Agent Vibe */
+      --bg:      oklch(99% 0.002 240);
+      --surface: oklch(100% 0 0);
+      --fg:      oklch(15% 0.01 250);
+      --muted:   oklch(50% 0.01 250);
+      --border:  oklch(92% 0.005 250);
+      --accent:  oklch(55% 0.20 250); /* Precise Cyan */
+      
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+      
+      --radius: 8px;
+      --transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    section {
+      padding: 140px 0;
+    }
+
+    /* Hero Section with Precision Grid */
+    .hero {
+      height: 95vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background-image: 
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 100px 100px;
+      background-position: center;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 0%, var(--bg) 85%);
+      pointer-events: none;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0.2;
+    }
+
+    .hero-circle {
+      width: 600px;
+      height: 600px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.1; }
+      50% { transform: scale(1.1); opacity: 0.3; }
+    }
+
+    .pure-logo {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 96px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .tagline {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1.5s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Layout Components */
+    .section-header {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 40px;
+      max-width: 700px;
+    }
+
+    .section-body {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* Service Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 80px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 48px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-8px);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 22px;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Form Design */
+    .form-wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 80px;
+      border-radius: var(--radius);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+    }
+
+    .input-field {
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .input-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      color: var(--fg);
+      transition: var(--transition);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button.submit-btn {
+      width: 100%;
+      background: var(--fg);
+      color: var(--bg);
+      border: none;
+      padding: 24px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 20px;
+    }
+
+    button.submit-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Success Reveal */
+    .success-view {
+      text-align: center;
+      animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .success-mark {
+      width: 64px;
+      height: 64px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      margin: 0 auto 32px;
+      font-size: 24px;
+    }
+
+    /* Responsive Handling */
+    @media (max-width: 900px) {
+      .section-header { grid-template-columns: 1fr; gap: 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .pure-logo { font-size: 64px; letter-spacing: 0.15em; }
+      section { padding: 80px 0; }
+      .form-wrapper { padding: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const Navigation = () => (
+      <nav style={{ position: 'fixed', top: 0, width: '100%', padding: '48px', display: 'flex', justifyContent: 'space-between', zIndex: 1000, pointerEvents: 'none' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.3em', pointerEvents: 'auto', fontWeight: 'bold' }}>PURE</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.2em', color: 'var(--muted)', pointerEvents: 'auto' }}>SYSTEMS.V1</div>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section className="hero">
+        <div className="hero-bg">
+          <div className="hero-circle"></div>
+          <div className="hero-circle" style={{ width: '420px', height: '420px', animationDelay: '1s' }}></div>
+        </div>
+        <div className="container">
+          <h1 className="pure-logo">pure</h1>
+          <p className="tagline">以簡馭繁</p>
+        </div>
+      </section>
+    );
+
+    const StorySection = () => (
+      <section style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="container">
+          <div className="section-header">
+            <div className="label">Founder Philosophy</div>
+            <div>
+              <h2 className="section-title">融合 CS 與 HCI 專業，消滅傳統車企帶來的「認知超載」。</h2>
+              <p className="section-body">
+                身為具備資工與人機互動雙重背景的創辦人，我致力於重構複雜系統。我們不只是設計介面，更是透過「極度冷靜」的產品品味，打造如特斯拉般直覺、乾淨且精確的數位體驗。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const ClientSection = () => (
+      <section style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+        <div className="container">
+          <div className="section-header">
+            <div className="label">Target Partners</div>
+            <div>
+              <h2 className="section-title">專為資源有限、追求高效率的 EV 新創老闆打造。</h2>
+              <p className="section-body">
+                我們深知新創團隊的焦慮：開發效率低、錯誤率高、跨部門溝通成本巨大。pure 提供一套極簡且高效的解決方案，助您在競爭激烈的市場中透過極佳的 UI/UX 實現彎道超車。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Services = () => {
+      const services = [
+        {
+          id: '01',
+          title: '認知架構重塑',
+          desc: '運用 HCI 方法論深入分析使用者行為，拆解並重組複雜的資訊層級，讓操作回歸直覺。'
+        },
+        {
+          id: '02',
+          title: '車載 UI 極簡設計',
+          desc: '以「極度冷靜」為核心，設計出無感卻精確的互動介面，大幅降低駕駛者的心理負擔。'
+        },
+        {
+          id: '03',
+          title: '實機可運作 Prototype',
+          desc: '實踐 Prototyping as Production。直接開發出可在車載平板上點擊測試的系統原型。'
+        }
+      ];
+
+      return (
+        <section>
+          <div className="container">
+            <div className="label" style={{ marginBottom: '60px' }}>Our Services</div>
+            <div className="services-grid">
+              {services.map(s => (
+                <div key={s.id} className="card">
+                  <div className="card-num">{s.id}</div>
+                  <h3 className="card-title">{s.title}</h3>
+                  <p className="card-desc">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const FormView = ({ onComplete }) => {
+      const [data, setData] = useState({ name: '', email: '', company: '', info: '' });
+
+      return (
+        <section style={{ borderTop: '1px solid var(--border)', background: 'var(--bg)' }}>
+          <div className="container">
+            <div className="label" style={{ textAlign: 'center', marginBottom: '60px' }}>Inquiry Form</div>
+            <div className="form-wrapper">
+              <form onSubmit={(e) => { e.preventDefault(); onComplete(); }}>
+                <div className="input-field">
+                  <label className="input-label">Full Name / 姓名</label>
+                  <input required type="text" value={data.name} onChange={e => setData({...data, name: e.target.value})} placeholder="您的全名" />
+                </div>
+                <div className="input-field">
+                  <label className="input-label">Corporate Email / 企業郵件</label>
+                  <input required type="email" value={data.email} onChange={e => setData({...data, email: e.target.value})} placeholder="example@ev-startup.com" />
+                </div>
+                <div className="input-field">
+                  <label className="input-label">Company / 公司名稱</label>
+                  <input required type="text" value={data.company} onChange={e => setData({...data, company: e.target.value})} placeholder="您的公司名稱" />
+                </div>
+                <div className="input-field">
+                  <label className="input-label">Project Scope / 需求簡述</label>
+                  <textarea rows="3" value={data.info} onChange={e => setData({...data, info: e.target.value})} placeholder="請簡述您的專案需求..." />
+                </div>
+                <button type="submit" className="submit-btn">Send Application</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const SuccessView = () => (
+      <section style={{ borderTop: '1px solid var(--border)', background: 'var(--surface)' }}>
+        <div className="container">
+          <div className="form-wrapper success-view">
+            <div className="success-mark">✓</div>
+            <h2 style={{ fontSize: '28px', marginBottom: '20px' }}>申請已送出</h2>
+            <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: '1.8', marginBottom: '40px' }}>
+              我們已收到您的報名資訊。pure 團隊將會在 24 小時內對您的需求進行初步評估，並透過電子郵件與您聯繫。
+            </p>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)', letterSpacing: '0.2em' }}>
+              STATUS: PENDING REVIEW
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const App = () => {
+      const [isSubmitted, setIsSubmitted] = useState(false);
+
+      return (
+        <main>
+          <Navigation />
+          <Hero />
+          <StorySection />
+          <ClientSection />
+          <Services />
+          {isSubmitted ? <SuccessView /> : <FormView onComplete={() => setIsSubmitted(true)} />}
+          
+          <footer style={{ padding: '100px 0', textAlign: 'center', borderTop: '1px solid var(--border)' }}>
+            <div className="label">pure — 以簡馭繁</div>
+            <div style={{ marginTop: '24px', color: 'var(--muted)', fontSize: '11px', fontFamily: 'var(--font-mono)', opacity: 0.6 }}>
+              &copy; 2026 PURE SYSTEMS / HCI + CS SYNERGY.
+            </div>
+          </footer>
+        </main>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

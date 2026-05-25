@@ -1,0 +1,51 @@
+{
+  "components": [
+    {
+      "name": "Navigation",
+      "type": "layout",
+      "description": "Fixed top navigation with logo and version string.",
+      "props": []
+    },
+    {
+      "name": "Hero",
+      "type": "content",
+      "description": "Hero section with animated grid and pulsing circles. Displays logo and tagline.",
+      "props": []
+    },
+    {
+      "name": "StorySection",
+      "type": "content",
+      "description": "Two-column layout displaying the founder's philosophy.",
+      "props": []
+    },
+    {
+      "name": "ClientSection",
+      "type": "content",
+      "description": "Two-column layout describing target partners.",
+      "props": []
+    },
+    {
+      "name": "Services",
+      "type": "content",
+      "description": "Grid of three service cards with numeric indicators.",
+      "props": []
+    },
+    {
+      "name": "FormView",
+      "type": "interactive",
+      "description": "Client intake form. Requires backend integration.",
+      "fields": [
+        { "id": "name", "label": "Full Name / 姓名", "type": "text", "required": true },
+        { "id": "email", "label": "Corporate Email / 企業郵件", "type": "email", "required": true },
+        { "id": "company", "label": "Company / 公司名稱", "type": "text", "required": true },
+        { "id": "info", "label": "Project Scope / 需求簡述", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "name": "SuccessView",
+      "type": "status",
+      "description": "Success message shown after form submission.",
+      "props": []
+    }
+  ]
+}
